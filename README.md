@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ticket Management UI
+
+A JIRA-like ticket management system built with Next.js 16, TypeScript, and Tailwind CSS.
+
+## Features
+
+- **Kanban Board**: Visual ticket board organized by status (Open, In Progress, Pending, Resolved, Closed)
+- **Ticket Management**: Create, view, update, assign, and close tickets
+- **Agent Management**: Create agents and view their performance ratings
+- **Rating System**: Rate closed tickets and view agent average scores
+- **JIRA-like UI**: Clean, professional interface inspired by Atlassian JIRA
+
+## Tech Stack
+
+- **Framework**: Next.js 16 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Backend**: Cloud Run (ticket-api-server)
+- **API Base URL**: https://ticket-api-server-421581751516.us-central1.run.app
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ and npm
+
+### Installation
 
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+ticket-management-ui/
+├── app/                    # Next.js App Router pages
+│   ├── page.tsx           # Home page (Ticket Board)
+│   ├── agents/            # Agents page
+│   ├── layout.tsx         # Root layout
+│   └── globals.css        # Global styles
+├── components/            # React components
+│   ├── AgentsList.tsx     # Agents management component
+│   ├── CreateTicketModal.tsx
+│   ├── Sidebar.tsx        # Navigation sidebar
+│   ├── TicketBoard.tsx    # Main kanban board
+│   ├── TicketCard.tsx     # Individual ticket card
+│   └── TicketDetailModal.tsx
+├── lib/                   # Utilities and services
+│   ├── api.ts            # API client
+│   └── utils.ts          # Helper functions
+└── types/                # TypeScript type definitions
+    └── index.ts
+```
 
-## Learn More
+## Features Overview
 
-To learn more about Next.js, take a look at the following resources:
+### Ticket Board
+- Kanban-style board with 5 status columns
+- Priority indicators (Low, Medium, High, Urgent)
+- Agent avatars
+- Click ticket cards to view details
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Ticket Details
+- Full ticket information
+- Assign to agents
+- Close tickets
+- Rate closed tickets (1-5 score + feedback)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Agents Management
+- View all agents
+- Create new agents
+- View average ratings and total reviews
+- Star rating visualization
 
-## Deploy on Vercel
+## API Integration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The UI connects to the ticket-api-server deployed on Google Cloud Run.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Available APIs
+
+- **Tickets**: GET, POST, PUT (update, assign, close), RATE
+- **Agents**: GET, POST, GET ratings
